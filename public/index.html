@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LGA</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        min-height: 100vh;
+        color: #333;
+        font-size: clamp(14px, 2.5vw, 16px);
+      }
+
+      .container {
+        max-width: 1200px;
+        width: 90%;
+        margin: 0 auto;
+        padding: clamp(10px, 2vw, 20px);
+      }
+
+      .header {
+        text-align: center;
+        color: white;
+        margin-bottom: clamp(20px, 3vw, 30px);
+        padding: clamp(10px, 2vw, 20px);
+      }
+
+      .header h1 {
+        font-size: clamp(1.8em, 5vw, 2.5em);
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        background: linear-gradient(45deg, #ffd700, #ffed4a);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .header p {
+        font-size: clamp(1em, 2.5vw, 1.2em);
+        opacity: 0.9;
+      }
+
+      .main-content {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+
+      .nav-tabs {
+        display: flex;
+        background: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+      }
+
+      .nav-tab {
+        flex: 1;
+        padding: clamp(10px, 2vw, 15px) 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: clamp(14px, 2.5vw, 16px);
+        font-weight: 600;
+        color: #6c757d;
+        transition: all 0.3s ease;
+      }
+
+      .nav-tab.active {
+        background: white;
+        color: #2a5298;
+        border-bottom: 3px solid #ffd700;
+      }
+
+      .nav-tab:hover:not(.active) {
+        background: #e9ecef;
+      }
+
+      .tab-content {
+        display: none;
+        padding: clamp(15px, 3vw, 30px);
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: clamp(8px, 1.5vw, 12px) 15px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        font-size: clamp(14px, 2.5vw, 16px);
+        transition: border-color 0.3s ease;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #2a5298;
+      }
+
+      .btn {
+        padding: clamp(8px, 1.5vw, 12px) clamp(15px, 3vw, 30px);
+        border: none;
+        border-radius: 8px;
+        font-size: clamp(14px, 2.5vw, 16px);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(45deg, #2a5298, #1e3c72);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(42, 82, 152, 0.3);
+      }
+
+      .btn-success {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        color: white;
+      }
+
+      .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+      }
+
+      .quiz-container {
+        max-width: 800px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .question-card {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: clamp(15px, 3vw, 25px);
+        margin-bottom: 20px;
+        border-left: 5px solid #ffd700;
+      }
+
+      .question-number {
+        color: #2a5298;
+        font-weight: bold;
+        font-size: clamp(16px, 3vw, 18px);
+        margin-bottom: 15px;
+      }
+
+      .question-text {
+        font-size: clamp(16px, 3vw, 18px);
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      .options {
+        display: grid;
+        gap: 10px;
+      }
+
+      .option {
+        padding: clamp(10px, 2vw, 15px) 20px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: white;
+      }
+
+      .option:hover {
+        border-color: #2a5298;
+        background: #f8f9fa;
+      }
+
+      .option.selected {
+        border-color: #2a5298;
+        background: #e3f2fd;
+      }
+
+      .result-options {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      .result-option {
+        padding: clamp(10px, 2vw, 15px) 20px;
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        background: white;
+      }
+
+      .result-option.correct {
+        border-color: #28a745;
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .result-option.user-correct::before {
+        content: "✅ ";
+        color: #28a745;
+      }
+
+      .result-option.user-wrong::before {
+        content: "❌ ";
+        color: #dc3545;
+      }
+
+      .quiz-progress {
+        background: #e9ecef;
+        height: 8px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+      }
+
+      .quiz-progress-bar {
+        background: linear-gradient(45deg, #ffd700, #ffed4a);
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.3s ease;
+      }
+
+      .quiz-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: clamp(15px, 2vw, 20px);
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-number {
+        font-size: clamp(1.5em, 4vw, 2em);
+        font-weight: bold;
+        color: #2a5298;
+      }
+
+      .stat-label {
+        color: #6c757d;
+        margin-top: 5px;
+      }
+
+      .results-container {
+        background: white;
+        border-radius: 12px;
+        padding: clamp(15px, 3vw, 30px);
+        margin-top: 20px;
+      }
+
+      .result-item {
+        border-bottom: 1px solid #e9ecef;
+        padding: clamp(15px, 2vw, 20px) 0;
+      }
+
+      .result-item:last-child {
+        border-bottom: none;
+      }
+
+      .explanation {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 10px;
+        font-style: italic;
+      }
+
+      .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .course-card {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: clamp(15px, 3vw, 25px);
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .course-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .question-nav {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: clamp(10px, 2vw, 20px);
+        border-left: 5px solid #2a5298;
+        margin-bottom: 20px;
+      }
+
+      .question-buttons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+        gap: clamp(6px, 1vw, 8px);
+        max-width: 100%;
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+
+      .question-btn {
+        padding: clamp(6px, 1vw, 8px) clamp(8px, 1.5vw, 12px);
+        border: 2px solid #e9ecef;
+        background: white;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        min-width: 40px;
+        text-align: center;
+        font-size: clamp(12px, 2vw, 14px);
+      }
+
+      .question-btn:hover {
+        border-color: #2a5298;
+        background: #f8f9fa;
+      }
+
+      .question-btn.current {
+        background: #2a5298;
+        color: white;
+        border-color: #2a5298;
+      }
+
+      .question-btn.answered {
+        background: #28a745;
+        color: white;
+        border-color: #28a745;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .loading {
+        text-align: center;
+        padding: clamp(20px, 5vw, 40px);
+        font-size: clamp(16px, 3vw, 18px);
+        color: #2a5298;
+      }
+
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        border: 1px solid #f5c6cb;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.5s ease-out;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #2a5298;
+        border-radius: 50%;
+        width: clamp(30px, 5vw, 40px);
+        height: clamp(30px, 5vw, 40px);
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+      }
+
+      /* Media Queries for Mobile Devices */
+      @media (max-width: 768px) {
+        .container {
+          width: 95%;
+          padding: 10px;
+        }
+
+        .header h1 {
+          font-size: clamp(1.5em, 4vw, 2em);
+        }
+
+        .header p {
+          font-size: clamp(0.9em, 2vw, 1em);
+        }
+
+        .nav-tabs {
+          flex-direction: column;
+        }
+
+        .nav-tab {
+          padding: 10px;
+          font-size: clamp(12px, 2vw, 14px);
+        }
+
+        .quiz-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .courses-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .question-buttons {
+          grid-template-columns: repeat(auto-fit, minmax(35px, 1fr));
+          gap: 6px;
+        }
+
+        .question-btn {
+          min-width: 35px;
+          font-size: clamp(10px, 1.8vw, 12px);
+        }
+
+        .btn {
+          padding: clamp(8px, 1.5vw, 10px) clamp(10px, 2vw, 20px);
+          font-size: clamp(12px, 2vw, 14px);
+        }
+
+        .question-card {
+          padding: 15px;
+        }
+
+        .question-text {
+          font-size: clamp(14px, 2.5vw, 16px);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .question-buttons {
+          grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
+        }
+
+        .question-btn {
+          min-width: 30px;
+          font-size: clamp(10px, 1.5vw, 11px);
+        }
+
+        .stat-card {
+          padding: 15px;
+        }
+
+        .stat-number {
+          font-size: clamp(1.2em, 3vw, 1.5em);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🏆 LEGENDARY GRANDMASTER ACADEMY</h1>
+        <p>Master Your Skills with Excellence - Open for All</p>
+      </div>
+
+      <div class="main-content">
+        <div class="nav-tabs">
+          <button class="nav-tab active" onclick="showTab('dashboard')">
+            📚 Courses
+          </button>
+          <button
+            class="nav-tab"
+            onclick="showTab('quiz')"
+            id="quizTab"
+            style="display: none"
+          >
+            🎯 Quiz
+          </button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+          <h2>Welcome to the Legendary Grandmaster Academy</h2>
+          <p style="margin-bottom: 30px; font-size: clamp(16px, 3vw, 18px); color: #6c757d;">
+            Test your knowledge across various subjects and become a true grandmaster! No registration required - start learning immediately.
+          </p>
+          
+          <div class="quiz-stats">
+            <div class="stat-card">
+              <div class="stat-number" id="totalQuizzes">0</div>
+              <div class="stat-label">Quizzes Completed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="averageScore">0%</div>
+              <div class="stat-label">Average Score</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="bestScore">0%</div>
+              <div class="stat-label">Best Score</div>
+            </div>
+          </div>
+
+          <h3>Available Courses</h3>
+          <div class="courses-grid">
+            <div class="course-card">
+              <h4>🧮 Mathematics Mastery</h4>
+              <p>
+                Advanced mathematical concepts and problem-solving techniques
+              </p>
+              <button
+                class="btn btn-primary"
+                onclick="startQuiz('mathematics')"
+              >
+                Start Quiz
+              </button>
+            </div>
+            <div class="course-card">
+              <h4>🔬 Science Excellence</h4>
+              <p>Physics, Chemistry, and Biology fundamentals</p>
+              <button class="btn btn-primary" onclick="startQuiz('science')">
+                Start Quiz
+              </button>
+            </div>
+            <div class="course-card">
+              <h4>💻 Programming Fundamentals</h4>
+              <p>Learn coding concepts and programming languages</p>
+              <button
+                class="btn btn-primary"
+                onclick="startQuiz('programming')"
+              >
+                Start Quiz
+              </button>
+            </div>
+            <div class="course-card">
+              <h4>🌍 General Knowledge</h4>
+              <p>Expand your understanding of the world</p>
+              <button class="btn btn-primary" onclick="startQuiz('general')">
+                Start Quiz
+              </button>
+            </div>
+            <div class="course-card">
+              <h4>🚗 AMATEGEKO Y'UMUHANDA</h4>
+              <p>Rwanda Traffic Rules and Road Safety</p>
+              <button class="btn btn-primary" onclick="startQuiz('traffic')">
+                Start Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Tab -->
+        <div id="quiz" class="tab-content">
+          <div class="quiz-container">
+            <div class="quiz-progress">
+              <div
+                class="quiz-progress-bar"
+                id="progressBar"
+                style="width: 0%"
+              ></div>
+            </div>
+
+            <!-- Question Navigation -->
+            <div
+              id="questionNavigation"
+              class="question-nav"
+              style="margin-bottom: 20px"
+            >
+              <h4 style="margin-bottom: 15px">📋 Question Navigator:</h4>
+              <div id="questionButtons" class="question-buttons">
+                <!-- Question navigation buttons will be inserted here -->
+              </div>
+            </div>
+
+            <div id="quizContent">
+              <!-- Quiz questions will be dynamically inserted here -->
+            </div>
+
+            <div
+              class="quiz-controls"
+              style="text-align: center; margin-top: 30px"
+            >
+              <button
+                class="btn btn-primary"
+                id="submitAnswer"
+                onclick="submitAnswer()"
+              >
+                Submit Answer
+              </button>
+              <button
+                class="btn btn-primary"
+                id="nextQuestion"
+                onclick="nextQuestion()"
+                style="display: none"
+              >
+                Next Question
+              </button>
+              <button
+                class="btn btn-success"
+                id="finishQuiz"
+                onclick="finishQuiz()"
+                style="display: none"
+              >
+                Finish Quiz
+              </button>
+            </div>
+          </div>
+
+          <div id="quizResults" class="results-container hidden">
+            <!-- Results will be shown here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Quiz state and user data stored in memory
+      let currentQuiz = {
+        course: null,
+        questions: [],
+        currentQuestion: 0,
+        answers: [],
+        startTime: null,
+      };
+
+      // Store quiz history in memory for the session
+      let quizHistory = [];
+
+      // API Configuration
+      const API_BASE_URL = 'https://kayumba-lga-ultimate-app-renewal.onrender.com/api';
+
+      function showTab(tabName) {
+        document.querySelectorAll(".tab-content").forEach((content) => {
+          content.classList.remove("active");
+        });
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+        document.getElementById(tabName).classList.add("active");
+        const activeTab = document.querySelector(
+          `.nav-tab[onclick="showTab('${tabName}')"]`
+        );
+        if (activeTab) {
+          activeTab.classList.add("active");
+        }
+      }
+
+      function updateDashboardStats() {
+        const totalQuizzes = quizHistory.length;
+        let totalScore = 0;
+        let bestScore = 0;
+        
+        quizHistory.forEach((quiz) => {
+          totalScore += quiz.score;
+          if (quiz.score > bestScore) {
+            bestScore = quiz.score;
+          }
+        });
+        
+        const averageScore = totalQuizzes > 0 ? Math.round(totalScore / totalQuizzes) : 0;
+        
+        document.getElementById("totalQuizzes").textContent = totalQuizzes;
+        document.getElementById("averageScore").textContent = averageScore + "%";
+        document.getElementById("bestScore").textContent = bestScore + "%";
+      }
+
+      function createQuestionNavigation() {
+        const questionButtons = document.getElementById("questionButtons");
+        questionButtons.innerHTML = "";
+        
+        for (let i = 0; i < currentQuiz.questions.length; i++) {
+          const button = document.createElement("button");
+          button.className = "question-btn";
+          button.textContent = i + 1;
+          button.onclick = () => goToQuestion(i);
+          button.id = `qBtn${i}`;
+          questionButtons.appendChild(button);
+        }
+        updateNavigationButtons();
+      }
+
+      function updateNavigationButtons() {
+        for (let i = 0; i < currentQuiz.questions.length; i++) {
+          const button = document.getElementById(`qBtn${i}`);
+          button.classList.remove("current", "answered");
+          if (i === currentQuiz.currentQuestion) {
+            button.classList.add("current");
+          } else if (currentQuiz.answers[i]) {
+            button.classList.add("answered");
+          }
+        }
+      }
+
+      function goToQuestion(questionIndex) {
+        currentQuiz.currentQuestion = questionIndex;
+        displayQuestion();
+      }
+
+      async function fetchQuestions(course) {
+        try {
+          const response = await fetch(`${API_BASE_URL}/courses/${course}`);
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          const data = await response.json();
+          return data.questions;
+        } catch (error) {
+          console.error('Error fetching questions:', error);
+          throw error;
+        }
+      }
+
+      function showLoading() {
+        document.getElementById("quizContent").innerHTML = `
+          <div class="loading">
+            <div class="spinner"></div>
+            <p>Loading questions from server...</p>
+          </div>
+        `;
+      }
+
+      function showError(message) {
+        document.getElementById("quizContent").innerHTML = `
+          <div class="error">
+            <h4>Error Loading Quiz</h4>
+            <p>${message}</p>
+            <button class="btn btn-primary" onclick="showTab('dashboard')" style="margin-top: 15px;">
+              Back to Courses
+            </button>
+          </div>
+        `;
+      }
+
+      function displayQuestion() {
+        const question = currentQuiz.questions[currentQuiz.currentQuestion];
+        const progress = currentQuiz.questions.length > 0
+          ? ((currentQuiz.currentQuestion + 1) / currentQuiz.questions.length) * 100
+          : 0;
+          
+        document.getElementById("progressBar").style.width = progress + "%";
+        updateNavigationButtons();
+        
+        const quizContent = document.getElementById("quizContent");
+        const previousAnswer = currentQuiz.answers[currentQuiz.currentQuestion];
+        
+        let optionsHTML = question.options
+          .map((option, index) => {
+            let classes = "option";
+            if (previousAnswer && previousAnswer.selectedAnswer === index) {
+              classes += " selected";
+            }
+            return `
+                <label class="${classes}" for="option${index}">
+                    <input type="radio" id="option${index}" name="answer" value="${index}" ${
+              previousAnswer && previousAnswer.selectedAnswer === index ? "checked" : ""
+            } style="margin-right: 10px;">
+                    <span>${option}</span>
+                </label>
+            `;
+          })
+          .join("");
+
+        quizContent.innerHTML = `
+        <div class="question-card fade-in">
+            <div class="question-number">Question ${
+              currentQuiz.currentQuestion + 1
+            } of ${currentQuiz.questions.length}</div>
+            <div class="question-text">${question.question}</div>
+            <div class="options">
+                ${optionsHTML}
+            </div>
+        </div>
+    `;
+
+        const submitAnswerBtn = document.getElementById("submitAnswer");
+        const nextQuestionBtn = document.getElementById("nextQuestion");
+        const finishQuizBtn = document.getElementById("finishQuiz");
+
+        submitAnswerBtn.style.display = previousAnswer ? "none" : "inline-block";
+        submitAnswerBtn.disabled = !!previousAnswer;
+
+        nextQuestionBtn.style.display =
+          previousAnswer && currentQuiz.currentQuestion < currentQuiz.questions.length - 1
+            ? "inline-block"
+            : "none";
+
+        finishQuizBtn.style.display =
+          previousAnswer && currentQuiz.currentQuestion === currentQuiz.questions.length - 1
+            ? "inline-block"
+            : "none";
+
+        document.getElementById("quizResults").classList.add("hidden");
+
+        if (!previousAnswer) {
+          document.querySelectorAll(".option").forEach((option, index) => {
+            const newOption = option.cloneNode(true);
+            option.parentNode.replaceChild(newOption, option);
+            newOption.addEventListener("click", () => selectOption(index));
+          });
+        }
+      }
+
+      function selectOption(optionIndex) {
+        document.querySelectorAll(".option").forEach((option) => {
+          option.classList.remove("selected");
+        });
+        document.querySelectorAll(".option")[optionIndex].classList.add("selected");
+        document.querySelectorAll('input[name="answer"]')[optionIndex].checked = true;
+      }
+
+      function submitAnswer() {
+        const selectedOption = document.querySelector('input[name="answer"]:checked');
+        if (!selectedOption) {
+          alert("Please select an answer!");
+          return;
+        }
+
+        const answerIndex = parseInt(selectedOption.value);
+        const question = currentQuiz.questions[currentQuiz.currentQuestion];
+        const isCorrect = answerIndex === question.correct;
+
+        if (!currentQuiz.answers[currentQuiz.currentQuestion]) {
+          currentQuiz.answers[currentQuiz.currentQuestion] = {
+            questionIndex: currentQuiz.currentQuestion,
+            selectedAnswer: answerIndex,
+            correctAnswer: question.correct,
+            isCorrect: isCorrect,
+          };
+        }
+
+        const submitAnswerBtn = document.getElementById("submitAnswer");
+        const nextQuestionBtn = document.getElementById("nextQuestion");
+        const finishQuizBtn = document.getElementById("finishQuiz");
+
+        submitAnswerBtn.style.display = "none";
+        submitAnswerBtn.disabled = true;
+
+        if (currentQuiz.currentQuestion < currentQuiz.questions.length - 1) {
+          nextQuestionBtn.style.display = "inline-block";
+        } else {
+          finishQuizBtn.style.display = "inline-block";
+        }
+
+        updateNavigationButtons();
+      }
+
+      function nextQuestion() {
+        currentQuiz.currentQuestion++;
+        displayQuestion();
+      }
+
+      function finishQuiz() {
+        const correctAnswers = currentQuiz.answers.filter(
+          (answer) => answer && answer.isCorrect
+        ).length;
+        const totalQuestions = currentQuiz.questions.length;
+        const score = Math.round((correctAnswers / totalQuestions) * 100);
+        const timeTaken = Math.round((new Date() - currentQuiz.startTime) / 1000);
+
+        quizHistory.push({
+          course: currentQuiz.course,
+          score: score,
+          correctAnswers: correctAnswers,
+          totalQuestions: totalQuestions,
+          timeTaken: timeTaken,
+          date: new Date(),
+          answers: currentQuiz.answers,
+        });
+
+        displayResults(score, correctAnswers, totalQuestions, timeTaken);
+        updateDashboardStats();
+      }
+
+      function displayResults(score, correctAnswers, totalQuestions, timeTaken) {
+        const resultsContainer = document.getElementById("quizResults");
+        let gradeMessage = "";
+        let gradeColor = "";
+
+        if (score >= 90) {
+          gradeMessage = "🏆 LEGENDARY GRANDMASTER! Exceptional Performance!";
+          gradeColor = "#ffd700";
+        } else if (score >= 80) {
+          gradeMessage = "🥇 GRANDMASTER! Excellent Work!";
+          gradeColor = "#28a745";
+        } else if (score >= 70) {
+          gradeMessage = "🥈 MASTER! Good Job!";
+          gradeColor = "#17a2b8";
+        } else if (score >= 60) {
+          gradeMessage = "🥉 APPRENTICE! Keep Learning!";
+          gradeColor = "#ffc107";
+        } else {
+          gradeMessage = "📚 NOVICE! More Practice Needed!";
+          gradeColor = "#dc3545";
+        }
+
+        resultsContainer.innerHTML = `
+        <div class="fade-in">
+            <h2 style="text-align: center; color: ${gradeColor}; margin-bottom: 20px;">
+                ${gradeMessage}
+            </h2>
+            <div class="quiz-stats">
+                <div class="stat-card">
+                    <div class="stat-number" style="color: ${gradeColor};">${score}%</div>
+                    <div class="stat-label">Final Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${correctAnswers}/${totalQuestions}</div>
+                    <div class="stat-label">Correct Answers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${Math.floor(timeTaken / 60)}:${(
+          timeTaken % 60
+        ).toString().padStart(2, "0")}</div>
+                    <div class="stat-label">Time Taken</div>
+                </div>
+            </div>
+            <h3 style="margin-top: 30px; margin-bottom: 20px;">📋 Detailed Review</h3>
+            ${currentQuiz.questions
+              .map((question, index) => {
+                const answer = currentQuiz.answers[index];
+                const isCorrect = answer && answer.isCorrect;
+                const notCorrectOrUnanswered = answer ? "❌" : "⚠️";
+                
+                const optionsHTML = question.options
+                  .map((option, optIndex) => {
+                    let classes = "result-option";
+                    if (optIndex === question.correct) {
+                      classes += " correct";
+                    }
+                    if (answer && optIndex === answer.selectedAnswer) {
+                      classes += isCorrect ? " user-correct" : " user-wrong";
+                    }
+                    return `
+                                <div class="${classes}">
+                                    <span>${option}</span>
+                                </div>
+                            `;
+                  })
+                  .join("");
+
+                return `
+                        <div class="result-item">
+                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <span style="font-size: 24px; margin-right: 10px;">
+                                    ${isCorrect ? "✅" : notCorrectOrUnanswered}
+                                </span>
+                                <strong>Question ${index + 1}:</strong>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <span>${question.question}</span>
+                            </div>
+                            <div class="result-options">
+                                ${optionsHTML}
+                            </div>
+                            <div class="explanation">
+                                <strong>💡 Explanation:</strong> ${question.explanation}
+                            </div>
+                        </div>
+                    `;
+              })
+              .join("")}
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn btn-primary" onclick="resetQuizUI(); showTab('dashboard')" style="margin-right: 15px;">
+                    📊 Back to Courses
+                </button>
+                <button class="btn btn-success" onclick="retakeQuiz()" style="margin-right: 15px;">
+                    🔄 Retake Quiz
+                </button>
+                <button class="btn btn-primary" onclick="startQuiz('${currentQuiz.course}')">
+                    🆕 Start New Quiz
+                </button>
+            </div>
+        </div>
+    `;
+
+        resultsContainer.classList.remove("hidden");
+        document.getElementById("quizContent").style.display = "none";
+        document.querySelector(".quiz-controls").style.display = "none";
+        document.querySelector(".quiz-progress").style.display = "none";
+        document.getElementById("questionNavigation").style.display = "none";
+      }
+
+      function retakeQuiz() {
+        if (!currentQuiz.questions || currentQuiz.questions.length === 0) {
+          alert("No quiz data available to retake. Starting a new quiz.");
+          startQuiz(currentQuiz.course);
+          return;
+        }
+
+        if (confirm("Retake the same quiz with the same questions?")) {
+          currentQuiz = {
+            course: currentQuiz.course,
+            questions: currentQuiz.questions,
+            currentQuestion: 0,
+            answers: new Array(currentQuiz.questions.length).fill(null),
+            startTime: new Date(),
+          };
+
+          resetQuizUI();
+          showTab("quiz");
+          createQuestionNavigation();
+          displayQuestion();
+        }
+      }
+
+      async function startQuiz(course) {
+        if (confirm(`Start a new quiz for ${course} with fresh questions from the server?`)) {
+          console.log(`Starting new quiz for course: ${course}`);
+          
+          showLoading();
+          document.getElementById("quizTab").style.display = "block";
+          showTab("quiz");
+          
+          try {
+            const questions = await fetchQuestions(course);
+            
+            if (!questions || questions.length === 0) {
+              throw new Error('No questions received from server');
+            }
+
+            currentQuiz = {
+              course: course,
+              questions: questions,
+              currentQuestion: 0,
+              answers: new Array(questions.length).fill(null),
+              startTime: new Date(),
+            };
+
+            resetQuizUI();
+            createQuestionNavigation();
+            displayQuestion();
+            
+          } catch (error) {
+            console.error('Error starting quiz:', error);
+            showError(`Failed to load questions for ${course}. Please check your connection and try again.`);
+          }
+        }
+      }
+
+      function resetQuizUI() {
+        document.getElementById("quizContent").style.display = "block";
+        document.querySelector(".quiz-controls").style.display = "block";
+        document.querySelector(".quiz-progress").style.display = "block";
+        document.getElementById("questionNavigation").style.display = "block";
+        document.getElementById("quizResults").classList.add("hidden");
+        document.getElementById("submitAnswer").style.display = "inline-block";
+        document.getElementById("submitAnswer").disabled = false;
+        document.getElementById("nextQuestion").style.display = "none";
+        document.getElementById("finishQuiz").style.display = "none";
+        document.getElementById("progressBar").style.width = "0%";
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const style = document.createElement("style");
+        style.textContent = `
+                .option {
+                    position: relative;
+                    overflow: hidden;
+                }
+                .option::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+                    transition: left 0.5s;
+                }
+                .option:hover::before {
+                    left: 100%;
+                }
+                .question-card {
+                    transform: translateX(0);
+                    transition: all 0.3s ease;
+                }
+                .nav-tab {
+                    position: relative;
+                }
+                .nav-tab::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 50%;
+                    width: 0;
+                    height: 3px;
+                    background: linear-gradient(45deg, #ffd700, #ffed4a);
+                    transition: all 0.3s ease;
+                    transform: translateX(-50%);
+                }
+                .nav-tab.active::after {
+                    width: 100%;
+                }
+                .btn {
+                    position: relative;
+                    overflow: hidden;
+                }
+                .btn::before {
+                    content: '';
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    width: 0;
+                    height: 0;
+                    background: rgba(255,255,255,0.2);
+                    border-radius: 50%;
+                    transform: translate(-50%, -50%);
+                    transition: width 0.6s, height 0.6s;
+                }
+                .btn:active::before {
+                    width: 300px;
+                    height: 300px;
+                }
+                .course-card {
+                    border: 2px solid transparent;
+                    background: linear-gradient(white, white) padding-box,
+                              linear-gradient(45deg, #ffd700, #2a5298) border-box;
+                }
+                .course-card:hover {
+                    border-color: #ffd700;
+                    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+                }
+            `;
+        document.head.appendChild(style);
+        
+        updateDashboardStats();
+        
+        console.log("🏆 Public Legendary Grandmaster Academy Initialized!");
+        console.log("Server URL:", API_BASE_URL);
+        
+        fetch(`${API_BASE_URL}/courses/mathematics`)
+          .then(response => {
+            if (response.ok) {
+              console.log("✅ Server connection successful!");
+            } else {
+              console.warn("⚠️ Server responded with error:", response.status);
+            }
+          })
+          .catch(error => {
+            console.warn("⚠️ Could not connect to server:", error.message);
+            console.log("Make sure your Node.js server is running on http://localhost:3000");
+          });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (document.getElementById("quiz").classList.contains("active")) {
+          if (event.key >= "1" && event.key <= "4") {
+            const optionIndex = parseInt(event.key) - 1;
+            const options = document.querySelectorAll(".option");
+            if (optionIndex < options.length) {
+              selectOption(optionIndex);
+            }
+          }
+          if (event.key === "Enter") {
+            const submitBtn = document.getElementById("submitAnswer");
+            const nextBtn = document.getElementById("nextQuestion");
+            const finishBtn = document.getElementById("finishQuiz");
+            
+            if (submitBtn.style.display !== "none" && !submitBtn.disabled) {
+              submitAnswer();
+            } else if (nextBtn.style.display !== "none") {
+              nextQuestion();
+            } else if (finishBtn.style.display !== "none") {
+              finishQuiz();
+            }
+          }
+        }
+      });
+
+      function addTooltips() {
+        const tooltips = {
+          submitAnswer: "Press Enter or click to submit your answer",
+          nextQuestion: "Press Enter or click to continue to next question",
+          finishQuiz: "Press Enter or click to finish and see results",
+        };
+        
+        Object.keys(tooltips).forEach((id) => {
+          const element = document.getElementById(id);
+          if (element) {
+            element.title = tooltips[id];
+          }
+        });
+      }
+
+      setTimeout(addTooltips, 1000);
+    </script>
+  </body>
+</html>
